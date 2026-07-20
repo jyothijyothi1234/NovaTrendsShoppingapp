@@ -98,7 +98,7 @@ export function ShoppingLogin() {
           <div className="mt-4 ">
             <button
               type="submit"
-              className="w-100  p-1 fs-5 rounded rounded-2 bg-primary text-white border-primary mb-5"
+              className="w-100  p-1 fs-5 rounded rounded-2 bg-primary text-white btn btn-primary mb-5"
             >
               Login
             </button>
