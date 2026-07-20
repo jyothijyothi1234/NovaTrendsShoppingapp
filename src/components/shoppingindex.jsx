@@ -14,15 +14,22 @@ export function ShoppingIndex() {
           <Route path="/" element={<ShoppingLogin />} />
 <Route   path="/forgotpassword"   element={<ForgotPassword  />}  />
           <Route path="dashboard" element={<ShoppingDashboard />}>
+
           <Route path="products/:terms" element={<ShoppingProducts />}>
    <Route path="details/:products" element={<ShoppingDetails />} />
 </Route>
 
-            <Route path="products" element={<ShoppingProducts />} />
+            <Route path="products" element={<ShoppingProducts />} >
+            <Route path="details/:products" element={<ShoppingDetails />} />
+            </Route>
+
             <Route path="produc/:categories" element={<ShoppingProducts />}>
               <Route path="details/:products" element={<ShoppingDetails />} />
             </Route>
-          </Route>
+
+            </Route>
+
+         
         </Routes>
       </BrowserRouter>
     </div>

@@ -37,7 +37,7 @@ export function ForgotPassword(){
                 <dt>email</dt>
                 <dd><input    type="email"  name="email"  placeholder="enter the email" /></dd>
                 <dt>message</dt>
-                <dd><textarea   name="message"     /></dd>
+                <dd><textarea  type="text"  name="message"     /></dd>
                 <button   type="submit">submit</button>
             </form>
         </div>
