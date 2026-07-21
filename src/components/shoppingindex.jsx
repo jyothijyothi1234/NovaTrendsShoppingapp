@@ -1,30 +1,72 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import { ShoppingLogin } from './shoppinglogin'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { ShoppingDashboard } from './shoppingdashboard'
-import { ShoppingProducts } from './shoppingproducts'
-import { ShoppingDetails } from './shoppingdetails'
 import { ForgotPassword } from './forgotpassword'
+import Loading from './Loading'
 
+
+const ShoppingProducts=lazy(()=>import('./shoppingproducts'))
+const ShoppingDetails=lazy(()=>import('./shoppingdetails'))
 export function ShoppingIndex() {
   return (
     <div>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<ShoppingLogin />} />
-<Route   path="/forgotpassword"   element={<ForgotPassword  />}  />
+<Route   path="/forgotpassword"   element={
+            <Suspense   fallback={<Loading   />}>
+<ForgotPassword  />
+            </Suspense>
+
+}  />
           <Route path="dashboard" element={<ShoppingDashboard />}>
 
-          <Route path="products/:terms" element={<ShoppingProducts />}>
-   <Route path="details/:products" element={<ShoppingDetails />} />
+          <Route path="products/:terms" element={
+            <Suspense   fallback={<Loading   />}>
+          <ShoppingProducts />
+          </Suspense>
+          }>
+   <Route path="details/:products" element={
+   <Suspense   fallback={<Loading   />}>
+   <ShoppingDetails />
+   </Suspense>
+
+   } />
 </Route>
 
-            <Route path="products" element={<ShoppingProducts />} >
-            <Route path="details/:products" element={<ShoppingDetails />} />
+            <Route path="products" element={
+               <Suspense   fallback={<Loading   />}>
+
+            <ShoppingProducts />
+                    </Suspense>
+
+          } >
+            <Route path="details/:products" element={
+            
+            <Suspense   fallback={<Loading   />}>
+
+            <ShoppingDetails />
+            </Suspense>
+
+            } />
             </Route>
 
-            <Route path="produc/:categories" element={<ShoppingProducts />}>
-              <Route path="details/:products" element={<ShoppingDetails />} />
+            <Route path="produc/:categories" element={
+            
+            <Suspense   fallback={<Loading   />}>
+
+            <ShoppingProducts />
+            </Suspense>
+
+            }>
+              <Route path="details/:products" element={
+                          <Suspense   fallback={<Loading   />}>
+
+              <ShoppingDetails />
+              </Suspense>
+
+              } />
             </Route>
 
             </Route>

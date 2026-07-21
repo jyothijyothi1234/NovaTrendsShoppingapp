@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import {  Outlet, useNavigate, useOutletContext, useParams } from 'react-router-dom'
 import axios from 'axios'
 
-export function ShoppingProducts() {
+ function ShoppingProducts() {
   const navigate = useNavigate()
  const {handlerCart}=useOutletContext()
   const [products, setProducts] = useState([
@@ -190,3 +190,6 @@ export function ShoppingProducts() {
     </div>
   )
 }
+
+
+export  default React.memo(ShoppingProducts);

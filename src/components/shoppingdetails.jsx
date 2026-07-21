@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useOutletContext, useParams, Link } from 'react-router-dom'
 import axios from 'axios'
 
-export function ShoppingDetails() {
+ function ShoppingDetails() {
   const context = useOutletContext()
   const { products, categories,terms } = useParams()
   const [details, setDetails] = useState({
@@ -150,3 +150,5 @@ export function ShoppingDetails() {
     </div>
   )
 }
+
+export default ShoppingDetails;
